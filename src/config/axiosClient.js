@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const clienteAxios = axios.create({
     // URL de la API (Proyecto-Investigacion_Backend). Se configura en el archivo .env
-    baseURL: import.meta.env.VITE_BACKEND_URL || 'http://localhost:3000/api'
+    baseURL: import.meta.env.VITE_BACKEND_URL || '/api'
 });
 
 // INTERCEPTOR: Antes de que salga cualquier petición hacia el backend...
