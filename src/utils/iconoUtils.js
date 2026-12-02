@@ -1,5 +1,3 @@
-import { obtenerTipo } from './proyectoUtils';
-
 // Iconos que el administrador puede asignar a un proyecto (columna ICONO de la tabla proyecto).
 // Las claves deben coincidir con ICONOS_PROYECTO del backend (src/utils/iconosProyecto.js).
 // 'simbolo' es el nombre del icono en Material Symbols.
@@ -33,10 +31,10 @@ export const obtenerArea = (clave = '') => {
 };
 
 // Icono que se usa cuando el administrador no eligió uno
-export const obtenerIconoSugerido = (clave = '') => {
-    if (obtenerTipo(clave) === 'externo') return 'vinculacion';
+export const obtenerIconoSugerido = (clave = '', tipo = 'interno') => {
+    if (tipo === 'externo') return 'vinculacion';
     return ICONO_POR_AREA[obtenerArea(clave)] || 'investigacion';
 };
 
 export const obtenerIconoProyecto = (proyecto) =>
-    ICONOS_PROYECTO[proyecto.icono] ? proyecto.icono : obtenerIconoSugerido(proyecto.clave);
+    ICONOS_PROYECTO[proyecto.icono] ? proyecto.icono : obtenerIconoSugerido(proyecto.clave, proyecto.tipo);

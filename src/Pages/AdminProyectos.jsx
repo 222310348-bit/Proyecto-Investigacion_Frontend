@@ -7,7 +7,7 @@ import Aviso from '../Components/Aviso';
 import ModalProyecto from '../Components/ModalProyecto';
 import ModalConfirmarEliminar from '../Components/ModalConfirmarEliminar';
 import IconoProyecto from '../Components/IconoProyecto';
-import { obtenerTipo, separarParticipantes, coincideBusqueda } from '../utils/proyectoUtils';
+import { coincideBusqueda } from '../utils/proyectoUtils';
 
 const FILTROS = [
     { id: 'todos', texto: 'Todos' },
@@ -54,12 +54,12 @@ const AdminProyectos = () => {
 
     const conteo = useMemo(() => ({
         todos: proyectos.length,
-        interno: proyectos.filter((p) => obtenerTipo(p.clave) === 'interno').length,
-        externo: proyectos.filter((p) => obtenerTipo(p.clave) === 'externo').length,
+        interno: proyectos.filter((p) => p.tipo === 'interno').length,
+        externo: proyectos.filter((p) => p.tipo === 'externo').length,
     }), [proyectos]);
 
     const visibles = useMemo(() => proyectos.filter((p) =>
-        (filtro === 'todos' || obtenerTipo(p.clave) === filtro) && coincideBusqueda(p, busqueda)
+        (filtro === 'todos' || p.tipo === filtro) && coincideBusqueda(p, busqueda)
     ), [proyectos, filtro, busqueda]);
 
     const cerrarModal = useCallback(() => setModal(null), []);
@@ -71,6 +71,7 @@ const AdminProyectos = () => {
             tipo: 'exito',
             titulo: 'Operación exitosa',
             mensaje: `El proyecto "${guardado.clave}" fue ${editando ? 'actualizado' : 'creado'} correctamente.`,
+            detalles: (guardado.avisos || []).map((aviso) => aviso.mensaje),
         });
         cargar();
     };
@@ -173,8 +174,8 @@ const AdminProyectos = () => {
                             </thead>
                             <tbody className="divide-y divide-surface-container">
                                 {visibles.map((proyecto) => {
-                                    const etiqueta = ETIQUETA_FILA[obtenerTipo(proyecto.clave)];
-                                    const participantes = separarParticipantes(proyecto.participantes);
+                                    const etiqueta = ETIQUETA_FILA[proyecto.tipo];
+                                    const participantes = proyecto.participantes || [];
                                     return (
                                         <tr key={proyecto.id} className="hover:bg-surface-container-low/60 transition-colors">
                                             <td className="py-space-md px-space-md align-top whitespace-nowrap">

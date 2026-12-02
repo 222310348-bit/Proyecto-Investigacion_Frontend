@@ -3,7 +3,7 @@ import Icono from './Icono';
 import CampoParticipantes from './CampoParticipantes';
 import SelectorIcono from './SelectorIcono';
 import proyectoService from '../services/proyectoService';
-import { LIMITES, separarParticipantes, unirParticipantes } from '../utils/proyectoUtils';
+import { LIMITES, TIPOS } from '../utils/proyectoUtils';
 import { construirDirectorio, limpiarNombre, mismaPersona } from '../utils/participantesUtils';
 import { ICONOS_PROYECTO, obtenerIconoSugerido } from '../utils/iconoUtils';
 
@@ -15,12 +15,13 @@ const ModalProyecto = ({ proyecto, proyectos = [], onCerrar, onGuardado, onSesio
     const editando = Boolean(proyecto);
     const [formData, setFormData] = useState({
         clave: proyecto?.clave?.trim() || '',
+        tipo: proyecto?.tipo || 'interno',
         proyecto: proyecto?.proyecto || '',
         objetivo: proyecto?.objetivo || '',
         // Vacío = automático (icono del área de la clave)
         icono: ICONOS_PROYECTO[proyecto?.icono] ? proyecto.icono : '',
     });
-    const [participantes, setParticipantes] = useState(separarParticipantes(proyecto?.participantes));
+    const [participantes, setParticipantes] = useState(proyecto?.participantes || []);
     const [nuevoParticipante, setNuevoParticipante] = useState('');
     const [errores, setErrores] = useState({});
     const [errorGeneral, setErrorGeneral] = useState('');
@@ -62,8 +63,12 @@ const ModalProyecto = ({ proyecto, proyectos = [], onCerrar, onGuardado, onSesio
         const encontrados = {};
         if (!datos.clave) encontrados.clave = 'Este campo es obligatorio.';
         if (!datos.proyecto) encontrados.proyecto = 'Este campo es obligatorio.';
+        if (!TIPOS.some((tipo) => tipo.id === datos.tipo)) encontrados.tipo = 'Elige Interno o Externo.';
         if (datos.participantes.length > LIMITES.participantes) {
-            encontrados.participantes = `Máximo ${LIMITES.participantes} caracteres en total.`;
+            encontrados.participantes = `Máximo ${LIMITES.participantes} participantes por proyecto.`;
+        }
+        if (datos.participantes.some((nombre) => nombre.length > LIMITES.nombre)) {
+            encontrados.participantes = `Cada nombre admite máximo ${LIMITES.nombre} caracteres.`;
         }
         return encontrados;
     };
@@ -73,9 +78,10 @@ const ModalProyecto = ({ proyecto, proyectos = [], onCerrar, onGuardado, onSesio
         const lista = listaConPendiente();
         const datos = {
             clave: formData.clave.trim(),
+            tipo: formData.tipo,
             proyecto: formData.proyecto.trim(),
             objetivo: formData.objetivo.trim(),
-            participantes: unirParticipantes(lista),
+            participantes: lista,
             icono: formData.icono || null,
         };
 
@@ -154,7 +160,7 @@ const ModalProyecto = ({ proyecto, proyectos = [], onCerrar, onGuardado, onSesio
                     <div className="flex flex-col gap-1.5">
                         <label htmlFor="campo-clave" className="font-label-md text-label-md text-on-surface font-semibold flex items-center justify-between">
                             <span>Clave del proyecto *</span>
-                            <span className="font-body-sm text-body-sm text-secondary">Ej. ITSLerdo #001-SIST-2016 o CONACYT 214582</span>
+                            <span className="font-body-sm text-body-sm text-secondary">Ej. ITSLerdo #001-SIST-2016 o CONAHCYT 214582</span>
                         </label>
                         <input
                             id="campo-clave"
@@ -167,10 +173,34 @@ const ModalProyecto = ({ proyecto, proyectos = [], onCerrar, onGuardado, onSesio
                         {errores.clave && <span className="font-body-sm text-body-sm text-error">{errores.clave}</span>}
                     </div>
 
+                    {/* Campo: Tipo de proyecto */}
+                    <fieldset className="flex flex-col gap-1.5">
+                        <legend className="font-label-md text-label-md text-on-surface font-semibold mb-1.5">Tipo de proyecto *</legend>
+                        <div className="grid grid-cols-2 gap-space-xs">
+                            {TIPOS.map((tipo) => (
+                                <label key={tipo.id} className="cursor-pointer">
+                                    <input
+                                        type="radio"
+                                        name="tipo"
+                                        value={tipo.id}
+                                        checked={formData.tipo === tipo.id}
+                                        onChange={() => cambiarCampo('tipo', tipo.id)}
+                                        className="sr-only peer"
+                                    />
+                                    <span className="h-full flex flex-col gap-0.5 rounded-lg border border-surface-container-high bg-surface-container-lowest px-space-md py-space-sm transition-colors hover:border-primary/40 peer-checked:border-primary peer-checked:bg-primary/10 peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40">
+                                        <span className="font-label-md text-label-md text-on-surface font-semibold">{tipo.texto}</span>
+                                        <span className="font-body-sm text-body-sm text-secondary">{tipo.descripcion}</span>
+                                    </span>
+                                </label>
+                            ))}
+                        </div>
+                        {errores.tipo && <span className="font-body-sm text-body-sm text-error">{errores.tipo}</span>}
+                    </fieldset>
+
                     {/* Campo: Icono que se muestra en el catálogo */}
                     <SelectorIcono
                         valor={formData.icono}
-                        sugerido={obtenerIconoSugerido(formData.clave)}
+                        sugerido={obtenerIconoSugerido(formData.clave, formData.tipo)}
                         onCambiar={(icono) => cambiarCampo('icono', icono)}
                         error={errores.icono}
                     />

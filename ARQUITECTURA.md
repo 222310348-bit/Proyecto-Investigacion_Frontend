@@ -31,9 +31,10 @@ Proyecto-Investigacion_Frontend/
     ├── services/
     │   ├── authService.js      login y perfil
     │   ├── proyectoService.js  obtenerTodos, obtenerPorId, crear, actualizar, eliminar
+    │   ├── cargaMasivaService.js  descargarPlantilla, validar e importar el Excel de carga masiva
     │   └── usuarioService.js   obtenerTodos, crear, cambiarPassword, eliminar
     ├── utils/
-    │   ├── proyectoUtils.js    Tipo por clave, participantes, búsqueda, límites de campos
+    │   ├── proyectoUtils.js    Tipos de proyecto, búsqueda y límites de campos
     │   ├── participantesUtils.js  Historial de participantes y detección de nombres escritos distinto
     │   ├── iconoUtils.js       Catálogo de iconos de proyecto e icono automático según el área de la clave
     │   ├── institucionUtils.js Sitio oficial, contacto, redes, banners y secciones del menú
@@ -42,6 +43,7 @@ Proyecto-Investigacion_Frontend/
     ├── Components/
     │   ├── MainLayout.jsx              Encabezado + contenido + pie de las páginas públicas
     │   ├── AdminLayout.jsx             Encabezado y pestañas del panel de administración
+    │   ├── RevisionCarga.jsx           Revisión fila por fila del archivo de carga masiva (errores y correcciones)
     │   ├── CampoParticipantes.jsx      Participantes de un proyecto con historial y avisos de homologación
     │   ├── Header.jsx                  Banner oficial, menú de secciones, enlace al sitio del ITSL y botón "Administrador"
     │   ├── MenuLateral.jsx             Menú de pantallas chicas (panel lateral)
@@ -70,6 +72,7 @@ Proyecto-Investigacion_Frontend/
         ├── DetalleProyecto.jsx  Pantalla 2: detalle de un proyecto
         ├── Login.jsx            Pantalla 3: inicio de sesión de administrador
         ├── AdminProyectos.jsx   Pantalla 4: tabla CRUD de proyectos
+        ├── AdminCargaMasiva.jsx Carga masiva de proyectos con la plantilla de Excel
         └── AdminUsuarios.jsx    Gestión de administradores
 ```
 
@@ -81,6 +84,7 @@ Proyecto-Investigacion_Frontend/
 | `/proyecto/:id` | `DetalleProyecto` | Público |
 | `/login` | `Login` | Público |
 | `/admin` | `AdminProyectos` | Solo administrador |
+| `/admin/carga-masiva` | `AdminCargaMasiva` | Solo administrador |
 | `/admin/usuarios` | `AdminUsuarios` | Solo administrador |
 
 Cualquier otra dirección regresa a `/`.

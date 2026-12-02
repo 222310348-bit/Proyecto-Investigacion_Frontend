@@ -1,6 +1,5 @@
 import Icono from './Icono';
 import { ICONOS_PROYECTO, obtenerIconoProyecto } from '../utils/iconoUtils';
-import { obtenerTipo } from '../utils/proyectoUtils';
 
 const TAMANOS = {
     sm: { caja: 'w-8 h-8 rounded', icono: 'text-[18px]' },
@@ -11,7 +10,6 @@ const TAMANOS = {
 // Internos en rojo institucional y externos en dorado
 const COLORES = {
     externo: 'bg-accent-container text-on-accent-container',
-    otro: 'bg-primary text-on-primary',
     interno: 'bg-primary text-on-primary',
 };
 
@@ -23,7 +21,7 @@ const IconoProyecto = ({ proyecto, tamano = 'md', className = '' }) => {
     return (
         <span
             title={icono.texto}
-            className={`inline-flex items-center justify-center shrink-0 ${medidas.caja} ${COLORES[obtenerTipo(proyecto.clave)]} ${className}`}
+            className={`inline-flex items-center justify-center shrink-0 ${medidas.caja} ${COLORES[proyecto.tipo] || COLORES.interno} ${className}`}
         >
             <Icono nombre={icono.simbolo} className={medidas.icono} />
             <span className="sr-only">{icono.texto}</span>

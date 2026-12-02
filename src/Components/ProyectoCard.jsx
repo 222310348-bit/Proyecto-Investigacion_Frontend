@@ -2,12 +2,11 @@ import { Link } from 'react-router-dom';
 import Icono from './Icono';
 import EtiquetaTipo from './EtiquetaTipo';
 import IconoProyecto from './IconoProyecto';
-import { obtenerTipo, separarParticipantes } from '../utils/proyectoUtils';
 
 // Tarjeta de un proyecto en el catálogo. Toda la tarjeta abre el detalle
 const ProyectoCard = ({ proyecto }) => {
-    const tipo = obtenerTipo(proyecto.clave);
-    const participantes = separarParticipantes(proyecto.participantes);
+    const { tipo } = proyecto;
+    const participantes = proyecto.participantes || [];
 
     return (
         <Link

@@ -4,7 +4,7 @@ import proyectoService from '../services/proyectoService';
 import Icono from '../Components/Icono';
 import EtiquetaTipo from '../Components/EtiquetaTipo';
 import IconoProyecto from '../Components/IconoProyecto';
-import { obtenerTipo, separarParticipantes, obtenerIniciales } from '../utils/proyectoUtils';
+import { obtenerIniciales } from '../utils/proyectoUtils';
 import { ICONOS_PROYECTO, obtenerIconoProyecto } from '../utils/iconoUtils';
 
 const DetalleProyecto = () => {
@@ -57,9 +57,9 @@ const DetalleProyecto = () => {
         );
     }
 
-    const tipo = obtenerTipo(proyecto.clave);
+    const { tipo } = proyecto;
     const categoria = ICONOS_PROYECTO[obtenerIconoProyecto(proyecto)].texto;
-    const participantes = separarParticipantes(proyecto.participantes);
+    const participantes = proyecto.participantes || [];
 
     return (
         <div className="flex flex-col w-full">

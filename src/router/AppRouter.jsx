@@ -7,6 +7,7 @@ import Login from 'src/Pages/Login.jsx';
 import AdminLayout from 'src/Components/AdminLayout.jsx';
 import AdminProyectos from 'src/Pages/AdminProyectos.jsx';
 import AdminUsuarios from 'src/Pages/AdminUsuarios.jsx';
+import AdminCargaMasiva from 'src/Pages/AdminCargaMasiva.jsx';
 
 const AppRouter = () => {
     return (
@@ -23,6 +24,7 @@ const AppRouter = () => {
                 <Route element={<ProtectedRoute />}>
                     <Route element={<AdminLayout />}>
                         <Route path="/admin" element={<AdminProyectos />} />
+                        <Route path="/admin/carga-masiva" element={<AdminCargaMasiva />} />
                         <Route path="/admin/usuarios" element={<AdminUsuarios />} />
                     </Route>
                 </Route>

@@ -1,26 +1,16 @@
-// Longitudes máximas de la tabla `proyecto` (las mismas que valida el backend)
-export const LIMITES = { clave: 100, proyecto: 1000, objetivo: 1000, participantes: 500 };
+// Longitudes máximas de la tabla `proyecto` y del catálogo de participantes (las mismas que valida el backend).
+// 'participantes' es el número máximo de personas por proyecto.
+export const LIMITES = { clave: 100, proyecto: 1000, objetivo: 1000, nombre: 150, participantes: 30 };
 
 export const ETIQUETA_TIPO = {
     interno: 'Proyecto Interno',
     externo: 'Proyecto Externo',
 };
 
-// Igual que el sitio original y el backend: el tipo se distingue por el inicio de la clave
-export const obtenerTipo = (clave = '') => {
-    const inicio = clave.trim().toUpperCase();
-    if (inicio.startsWith('ITSLERDO')) return 'interno';
-    if (inicio.startsWith('CONACYT')) return 'externo';
-    return 'otro';
-};
-
-// En la base los participantes se guardan en un solo texto separado por "/"
-export const separarParticipantes = (texto) => {
-    if (!texto) return [];
-    return texto.split('/').map((nombre) => nombre.trim()).filter(Boolean);
-};
-
-export const unirParticipantes = (lista) => lista.join(' / ');
+export const TIPOS = [
+    { id: 'interno', texto: 'Interno', descripcion: 'Proyecto del instituto' },
+    { id: 'externo', texto: 'Externo', descripcion: 'Con empresa u organismo externo' },
+];
 
 export const obtenerIniciales = (nombre = '') => {
     const palabras = nombre.trim().split(/\s+/).filter((palabra) => palabra && !palabra.endsWith('.'));
@@ -29,11 +19,11 @@ export const obtenerIniciales = (nombre = '') => {
 
 // Quita mayúsculas y acentos para que la búsqueda no dependa de ellos
 export const normalizarTexto = (texto = '') =>
-    texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 export const coincideBusqueda = (proyecto, busqueda) => {
     const termino = normalizarTexto(busqueda.trim());
     if (!termino) return true;
-    return [proyecto.clave, proyecto.proyecto, proyecto.objetivo, proyecto.participantes]
+    return [proyecto.clave, proyecto.proyecto, proyecto.objetivo, ...(proyecto.participantes || [])]
         .some((campo) => normalizarTexto(campo || '').includes(termino));
 };

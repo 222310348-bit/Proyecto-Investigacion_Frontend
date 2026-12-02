@@ -1,4 +1,4 @@
-import { separarParticipantes, normalizarTexto } from './proyectoUtils';
+import { normalizarTexto } from './proyectoUtils';
 
 // Títulos académicos que se ignoran al comparar nombres (M.C., M.A., Dr., Ing., Lic., Mtro....)
 const TITULO = /^(m\.\s?[a-z]\.?|dra?\.?|ing\.?|lic\.?|mtr[oa]\.?|arq\.?|c\.p\.?|ph\.?d\.?)$/;
@@ -56,7 +56,7 @@ export const construirDirectorio = (proyectos, idExcluido = null) => {
 
     proyectos.forEach((proyecto) => {
         if (proyecto.id === idExcluido) return;
-        separarParticipantes(proyecto.participantes).forEach((original) => {
+        (proyecto.participantes || []).forEach((original) => {
             const nombre = limpiarNombre(original);
             const clave = claveNombre(nombre);
             if (!clave) return;

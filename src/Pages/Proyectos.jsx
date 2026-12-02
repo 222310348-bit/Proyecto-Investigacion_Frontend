@@ -11,7 +11,7 @@ import EncabezadoSeccion from '../Components/EncabezadoSeccion';
 import SeccionServicios from '../Components/SeccionServicios';
 import SeccionEmpresas from '../Components/SeccionEmpresas';
 import SeccionConvocatorias from '../Components/SeccionConvocatorias';
-import { obtenerTipo, coincideBusqueda } from '../utils/proyectoUtils';
+import { coincideBusqueda } from '../utils/proyectoUtils';
 import { MODULOS, SERVICIOS_ESPECIALIZADOS, EMPRESAS_ASOCIADAS, CONVOCATORIAS } from '../utils/modulosUtils';
 
 // Los enlaces #internos y #externos llevan al catálogo con esa pestaña elegida
@@ -71,12 +71,12 @@ const Proyectos = () => {
 
     const conteo = useMemo(() => ({
         todos: proyectos.length,
-        interno: proyectos.filter((p) => obtenerTipo(p.clave) === 'interno').length,
-        externo: proyectos.filter((p) => obtenerTipo(p.clave) === 'externo').length,
+        interno: proyectos.filter((p) => p.tipo === 'interno').length,
+        externo: proyectos.filter((p) => p.tipo === 'externo').length,
     }), [proyectos]);
 
     const visibles = useMemo(() => proyectos.filter((p) =>
-        (filtro === 'todos' || obtenerTipo(p.clave) === filtro) && coincideBusqueda(p, busqueda)
+        (filtro === 'todos' || p.tipo === filtro) && coincideBusqueda(p, busqueda)
     ), [proyectos, filtro, busqueda]);
 
     const textoProyectos = (cantidad) => (cargando || error ? 'Ver proyectos' : `${cantidad} proyectos`);

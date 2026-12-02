@@ -5,6 +5,7 @@ import Icono from './Icono';
 
 const SECCIONES = [
     { ruta: '/admin', texto: 'Proyectos', icono: 'folder_open' },
+    { ruta: '/admin/carga-masiva', texto: 'Carga masiva', icono: 'upload_file' },
     { ruta: '/admin/usuarios', texto: 'Administradores', icono: 'manage_accounts' },
 ];
 

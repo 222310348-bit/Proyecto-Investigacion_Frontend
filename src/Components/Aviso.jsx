@@ -19,7 +19,8 @@ const ESTILOS = {
     },
 };
 
-// Aviso breve de éxito o error. 'aviso' es { tipo: 'exito' | 'error', titulo, mensaje }
+// Aviso breve de éxito o error. 'aviso' es { tipo: 'exito' | 'error', titulo, mensaje, detalles? }
+// 'detalles' es una lista opcional de textos, por ejemplo las correcciones que hizo el servidor
 const Aviso = ({ aviso, onCerrar }) => {
     if (!aviso) return null;
     const estilo = ESTILOS[aviso.tipo] || ESTILOS.error;
@@ -27,15 +28,20 @@ const Aviso = ({ aviso, onCerrar }) => {
     return (
         <section
             role={aviso.tipo === 'error' ? 'alert' : 'status'}
-            className={`w-full rounded-lg p-space-md mb-space-lg flex items-center justify-between gap-space-sm shadow-sm ${estilo.contenedor}`}
+            className={`w-full rounded-lg p-space-md mb-space-lg flex items-start justify-between gap-space-sm shadow-sm ${estilo.contenedor}`}
         >
-            <div className="flex items-center gap-space-sm">
+            <div className="flex items-start gap-space-sm">
                 <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${estilo.circulo}`}>
                     <Icono nombre={estilo.icono} className="text-[20px]" />
                 </span>
                 <div>
                     <p className={`font-label-md text-label-md font-semibold ${estilo.titulo}`}>{aviso.titulo}</p>
                     <p className={`font-body-md text-body-md ${estilo.mensaje}`}>{aviso.mensaje}</p>
+                    {aviso.detalles?.length > 0 && (
+                        <ul className={`mt-space-xs list-disc pl-5 font-body-sm text-body-sm ${estilo.mensaje}`}>
+                            {aviso.detalles.map((detalle) => <li key={detalle}>{detalle}</li>)}
+                        </ul>
+                    )}
                 </div>
             </div>
             <button
