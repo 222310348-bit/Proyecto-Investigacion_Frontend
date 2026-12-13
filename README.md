@@ -90,6 +90,8 @@ Se guarda lo que el administrador decida; los avisos no bloquean el guardado.
   número y un símbolo. El formulario marca cada requisito conforme se cumple.
 - Desde el panel se puede cambiar la contraseña de cualquier cuenta y eliminar
   cuentas, excepto la propia.
+- `Admin` aparece como «Cuenta de respaldo»: solo ella cambia su propia contraseña y no se
+  puede eliminar. El backend marca la cuenta con `respaldo: true` y aplica la misma regla.
 - Estas reglas también las valida el backend; el dominio y los requisitos del
   frontend están en `src/utils/usuarioUtils.js`.
 

@@ -116,6 +116,12 @@ const AdminUsuarios = () => {
                             <tbody className="divide-y divide-surface-container">
                                 {usuarios.map((usuario) => {
                                     const esMiCuenta = usuario.id === auth.id;
+                                    // La cuenta de respaldo solo cambia su contraseña desde ella misma y no se elimina
+                                    const passwordBloqueada = usuario.respaldo && !esMiCuenta;
+                                    const eliminarBloqueado = esMiCuenta || usuario.respaldo;
+                                    let motivoEliminar = 'Eliminar administrador';
+                                    if (esMiCuenta) motivoEliminar = 'No puedes eliminar tu propia cuenta';
+                                    else if (usuario.respaldo) motivoEliminar = 'La cuenta de respaldo no se puede eliminar';
                                     return (
                                         <tr key={usuario.id} className="hover:bg-surface-container-low/60 transition-colors">
                                             <td className="py-space-md px-space-md align-middle">
@@ -129,6 +135,11 @@ const AdminUsuarios = () => {
                                                             Tu cuenta
                                                         </span>
                                                     )}
+                                                    {usuario.respaldo && (
+                                                        <span className="font-label-sm text-label-sm font-semibold px-2 py-0.5 rounded text-primary bg-surface-container-high whitespace-nowrap">
+                                                            Cuenta de respaldo
+                                                        </span>
+                                                    )}
                                                 </div>
                                             </td>
                                             <td className="py-space-md px-space-md align-middle text-right">
@@ -136,17 +147,18 @@ const AdminUsuarios = () => {
                                                     <button
                                                         type="button"
                                                         onClick={() => setModal({ usuario })}
-                                                        title="Cambiar contraseña"
+                                                        disabled={passwordBloqueada}
+                                                        title={passwordBloqueada ? 'Solo la cuenta de respaldo puede cambiar su contraseña' : 'Cambiar contraseña'}
                                                         aria-label={`Cambiar contraseña de ${usuario.usuario}`}
-                                                        className="p-2 rounded hover:bg-surface-container text-secondary hover:text-primary transition-colors flex items-center"
+                                                        className="p-2 rounded hover:bg-surface-container text-secondary hover:text-primary transition-colors flex items-center disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-secondary disabled:cursor-not-allowed"
                                                     >
                                                         <Icono nombre="key" className="text-[18px]" />
                                                     </button>
                                                     <button
                                                         type="button"
                                                         onClick={() => setPorEliminar(usuario)}
-                                                        disabled={esMiCuenta}
-                                                        title={esMiCuenta ? 'No puedes eliminar tu propia cuenta' : 'Eliminar administrador'}
+                                                        disabled={eliminarBloqueado}
+                                                        title={motivoEliminar}
                                                         aria-label={`Eliminar a ${usuario.usuario}`}
                                                         className="p-2 rounded hover:bg-error-container text-secondary hover:text-error transition-colors flex items-center disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-secondary disabled:cursor-not-allowed"
                                                     >
