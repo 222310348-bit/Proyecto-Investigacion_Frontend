@@ -1,18 +1,16 @@
 import axios from 'axios';
 
 const clienteAxios = axios.create({
-    // URL de la API (Proyecto-Investigacion_Backend). Se configura en el archivo .env
+    // URL de la API (Proyecto-Investigacion_Backend): .env en desarrollo, .env.production al compilar
     baseURL: import.meta.env.VITE_BACKEND_URL || '/api'
 });
 
-// INTERCEPTOR: Antes de que salga cualquier petición hacia el backend...
+// Agrega el token de sesión a cada petición, en el formato que exige el backend
 clienteAxios.interceptors.request.use(
     (config) => {
-        // Buscamos el token en el localStorage (donde se guarda al iniciar sesión)
         const token = localStorage.getItem('token');
 
         if (token) {
-            // Si el token existe, lo añadimos a las cabeceras, tal como lo espera el backend
             config.headers['Authorization'] = `Bearer ${token}`;
         }
         return config;

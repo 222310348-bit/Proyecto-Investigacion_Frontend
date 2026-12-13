@@ -18,8 +18,8 @@ y elimine desde la página. Consume la API de `Proyecto-Investigacion_Backend`.
    npm install
    ```
 
-3. Copiar `.env.example` como `.env`. Solo hay que cambiarlo si la API no está en
-   `http://localhost:3000/api`.
+3. Copiar `.env.example` como `.env`. En desarrollo no se edita: Vite reenvía `/api` al
+   backend en `http://localhost:3000`.
 
 4. Iniciar el sitio:
 
@@ -38,14 +38,16 @@ y elimine desde la página. Consume la API de `Proyecto-Investigacion_Backend`.
 | `/proyecto/:id` | Detalle de un proyecto: icono, clave, título, objetivo y participantes |
 | `/login` | Inicio de sesión de administrador |
 | `/admin` | Tabla para crear, editar y eliminar proyectos (requiere sesión) |
+| `/admin/carga-masiva` | Carga masiva de proyectos con la plantilla de Excel (requiere sesión) |
 | `/admin/usuarios` | Alta y gestión de administradores (requiere sesión) |
 
 ## Notas sobre los datos
 
 - Un proyecto es interno si su clave empieza con `ITSLerdo` y externo si empieza con
   `CONACYT`, igual que en el sitio original y en el backend.
-- Los participantes se guardan en la base como un solo texto separado por `/`. El
-  formulario los muestra como etiquetas y los vuelve a unir al guardar.
+- Los participantes se guardan en el catálogo del backend (tablas `participante` y
+  `proyecto_participante`). El formulario los muestra como etiquetas y el backend los
+  homologa al guardar.
 
 ## Módulos sin base de datos
 
@@ -98,3 +100,37 @@ npm run build     Genera la versión de producción en dist/
 npm run preview   Sirve la versión de producción para revisarla
 npm run lint      Revisa el código con ESLint
 ```
+
+## Publicación en el servidor (IIS)
+
+El sitio compilado es estático: se sube por FTP a la raíz del portal y no necesita Node en el servidor.
+
+1. Crear `.env.production` con la dirección real de la API (ver `.env.example`). Vite la fija al
+   compilar, así que si la API cambia de dirección hay que compilar y subir otra vez.
+2. Compilar:
+
+   ```
+   npm run build
+   ```
+
+3. Subir el **contenido** de `dist/` a la raíz del portal: `index.html`, `assets/`, `images/` y
+   `web.config`. `index.html` debe quedar directo en la raíz.
+
+`public/web.config` define `index.html` como documento por defecto y sirve `index.html` en cualquier
+ruta que no sea un archivo, una carpeta ni `/api`, para que funcione recargar `/login`, `/admin` o
+`/proyecto/:id`. Usa el módulo URL Rewrite de IIS.
+
+Si el sitio responde con error 500, el servidor no tiene URL Rewrite. En ese caso se sustituye el
+bloque `<rewrite>` del `web.config` publicado por este:
+
+```xml
+<httpErrors errorMode="Custom" existingResponse="Replace">
+  <remove statusCode="404" subStatusCode="-1" />
+  <error statusCode="404" path="/index.html" responseMode="ExecuteURL" />
+</httpErrors>
+```
+
+Si también da 500, la sección `httpErrors` está bloqueada en el servidor: se deja solo
+`defaultDocument`. El sitio funciona igual, pero recargar en una ruta distinta de `/` da 404.
+
+El backend debe autorizar la dirección del portal en su variable `CORS_ORIGIN`.

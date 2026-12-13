@@ -1,4 +1,3 @@
-// src/context/AuthProvider.jsx
 import { useState, useEffect, useCallback } from 'react';
 import { AuthContext } from './AuthContext';
 import authService from '../services/authService';

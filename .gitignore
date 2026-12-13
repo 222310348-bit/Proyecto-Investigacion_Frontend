@@ -1,5 +1,8 @@
 node_modules/
 dist/
-.env
-.env.local
 *.log
+# Ningún archivo de entorno se sube; solo la plantilla
+.env*
+!.env.example
+# Notas personales, solo en la copia local
+RECORDAR.txt

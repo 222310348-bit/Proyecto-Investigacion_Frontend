@@ -4,10 +4,8 @@ import { AuthContext } from '../context/AuthContext';
 
 const ProtectedRoute = () => {
     const { auth, cargando } = useContext(AuthContext);
-    // Revisamos si existe el token en el almacenamiento local
     const token = localStorage.getItem('token');
 
-    // Si no hay token, redirigimos al login
     if (!token) {
         return <Navigate to="/login" replace />;
     }
@@ -22,7 +20,6 @@ const ProtectedRoute = () => {
         return <Navigate to="/login" replace />;
     }
 
-    // Si hay sesión, permitimos el acceso a las rutas hijas (Outlet)
     return <Outlet />;
 };
 

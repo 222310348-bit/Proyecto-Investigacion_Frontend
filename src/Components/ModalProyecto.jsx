@@ -119,7 +119,6 @@ const ModalProyecto = ({ proyecto, proyectos = [], onCerrar, onGuardado, onSesio
                 aria-labelledby="titulo-modal-proyecto"
                 className="bg-surface-container-lowest w-full max-w-2xl rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[calc(100vh-2rem)]"
             >
-                {/* Encabezado */}
                 <div className="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between">
                     <div className="flex items-center gap-space-sm">
                         <div className="w-8 h-8 rounded bg-primary-container text-on-primary flex items-center justify-center">
@@ -147,7 +146,6 @@ const ModalProyecto = ({ proyecto, proyectos = [], onCerrar, onGuardado, onSesio
                     </button>
                 </div>
 
-                {/* Cuerpo (formulario) */}
                 <div className="p-space-lg overflow-y-auto flex flex-col gap-space-md">
                     {errorGeneral && (
                         <div role="alert" className="p-space-md rounded-lg bg-error-container/60 flex items-start gap-space-sm">
@@ -258,7 +256,6 @@ const ModalProyecto = ({ proyecto, proyectos = [], onCerrar, onGuardado, onSesio
                     />
                 </div>
 
-                {/* Pie */}
                 <div className="px-space-lg py-space-md bg-surface-container-low flex items-center justify-end gap-space-sm">
                     <button
                         type="button"

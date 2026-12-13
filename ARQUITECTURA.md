@@ -11,8 +11,9 @@ Proyecto-Investigacion_Frontend/
 ├── tailwind.config.js          Tokens de DESIGN.md (colores, tipografía, espaciado, radios)
 ├── postcss.config.js           Necesario para que Vite procese Tailwind
 ├── eslint.config.js
-├── .env.example                Dirección de la API
+├── .env.example                Dirección de la API (desarrollo y producción)
 ├── public/
+│   ├── web.config              Configuración de IIS: documento por defecto y rutas de React
 │   └── images/                 Logos, banners oficiales y fotos (optimizadas desde el sitio original)
 │       ├── logo-itsl.png, logo-itsl-escudo.png, logo-conacyt.png
 │       ├── banner-institucional.png (encabezado), banner-sep.jpg (pie)

@@ -27,11 +27,7 @@ const Login = () => {
         setEnviando(true);
         try {
             const data = await authService.login({ usuario, password });
-
-            // Guardamos el token que devuelve el backend
             localStorage.setItem('token', data.token);
-
-            // Actualizamos el estado global y entramos al panel
             setAuth({ id: data.id, usuario: data.usuario });
             navigate('/admin');
         } catch (err) {

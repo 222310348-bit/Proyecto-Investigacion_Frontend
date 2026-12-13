@@ -92,7 +92,6 @@ const ModalUsuario = ({ usuario, onCerrar, onGuardado, onSesionExpirada }) => {
                 aria-labelledby="titulo-modal-usuario"
                 className="bg-surface-container-lowest w-full max-w-lg rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[calc(100vh-2rem)]"
             >
-                {/* Encabezado */}
                 <div className="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between gap-space-sm">
                     <div className="flex items-center gap-space-sm min-w-0">
                         <div className="w-8 h-8 rounded bg-primary-container text-on-primary flex items-center justify-center shrink-0">
@@ -118,7 +117,6 @@ const ModalUsuario = ({ usuario, onCerrar, onGuardado, onSesionExpirada }) => {
                     </button>
                 </div>
 
-                {/* Cuerpo (formulario) */}
                 <div className="p-space-lg overflow-y-auto flex flex-col gap-space-md">
                     {errorGeneral && (
                         <div role="alert" className="p-space-md rounded-lg bg-error-container/60 flex items-start gap-space-sm">
@@ -211,7 +209,6 @@ const ModalUsuario = ({ usuario, onCerrar, onGuardado, onSesionExpirada }) => {
                     </div>
                 </div>
 
-                {/* Pie */}
                 <div className="px-space-lg py-space-md bg-surface-container-low flex items-center justify-end gap-space-sm">
                     <button
                         type="button"
