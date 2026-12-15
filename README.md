@@ -103,12 +103,39 @@ npm run preview   Sirve la versión de producción para revisarla
 npm run lint      Revisa el código con ESLint
 ```
 
-## Publicación en el servidor (IIS)
+## Ramas
+
+- `dev`: entorno de desarrollo. Aquí se hacen y se prueban todos los cambios.
+- `main`: versión publicada. Solo recibe cambios ya probados desde `dev` (merge o pull request),
+  y es la rama que se descarga en el servidor.
+
+## Publicación con Docker (Nginx)
+
+En producción el sitio lo sirve el contenedor `pi-nginx` del stack que se define en el
+`docker-compose.yml` de `Proyecto-Investigacion_Backend`. Los pasos de instalación y actualización
+están en el README del backend.
+
+- `Dockerfile`: compila el sitio con Node (`npm ci` y `npm run build`) y copia `dist/` a una imagen
+  `nginx:1.27-alpine`. Node solo se usa durante la construcción; no queda en la imagen ni en el servidor.
+- `nginx/portal.conf`: sirve `index.html` en cualquier ruta que no sea un archivo (para que funcione
+  recargar `/login`, `/admin` o `/proyecto/:id`), reenvía `/api/` al contenedor de la API, acepta
+  archivos de hasta 3 MB para la carga masiva y guarda en caché los archivos de `assets/`.
+- La imagen no usa ningún `.env`: el cliente de la API toma `/api`, que Nginx atiende en el mismo
+  puerto que el portal.
+
+Para actualizar el sitio en el servidor después de pasar los cambios a `main`:
+
+```
+git pull
+docker compose up -d --build nginx     (desde la carpeta del backend)
+```
+
+## Publicación en un servidor IIS (alternativa)
 
 El sitio compilado es estático: se sube por FTP a la raíz del portal y no necesita Node en el servidor.
 
-1. Crear `.env.production` con la dirección real de la API (ver `.env.example`). Vite la fija al
-   compilar, así que si la API cambia de dirección hay que compilar y subir otra vez.
+1. Si la API no se publica en el mismo servidor y puerto que el sitio, crear `.env.production` con su
+   dirección (ver `.env.example`). Vite la fija al compilar, así que si cambia hay que compilar y subir otra vez.
 2. Compilar:
 
    ```

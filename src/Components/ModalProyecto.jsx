@@ -154,7 +154,6 @@ const ModalProyecto = ({ proyecto, proyectos = [], onCerrar, onGuardado, onSesio
                         </div>
                     )}
 
-                    {/* Campo: Clave */}
                     <div className="flex flex-col gap-1.5">
                         <label htmlFor="campo-clave" className="font-label-md text-label-md text-on-surface font-semibold flex items-center justify-between">
                             <span>Clave del proyecto *</span>
@@ -171,7 +170,6 @@ const ModalProyecto = ({ proyecto, proyectos = [], onCerrar, onGuardado, onSesio
                         {errores.clave && <span className="font-body-sm text-body-sm text-error">{errores.clave}</span>}
                     </div>
 
-                    {/* Campo: Tipo de proyecto */}
                     <fieldset className="flex flex-col gap-1.5">
                         <legend className="font-label-md text-label-md text-on-surface font-semibold mb-1.5">Tipo de proyecto *</legend>
                         <div className="grid grid-cols-2 gap-space-xs">
@@ -203,7 +201,6 @@ const ModalProyecto = ({ proyecto, proyectos = [], onCerrar, onGuardado, onSesio
                         error={errores.icono}
                     />
 
-                    {/* Campo: Proyecto (título) */}
                     <div className="flex flex-col gap-1.5">
                         <div className="flex items-center justify-between">
                             <label htmlFor="campo-proyecto" className="font-label-md text-label-md text-on-surface font-semibold">

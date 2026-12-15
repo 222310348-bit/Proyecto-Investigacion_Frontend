@@ -1,7 +1,7 @@
 # Arquitectura del frontend
 
-Misma organización que `Educatio_Frontend_V1.0`: componentes en `Components`, pantallas en `Pages`,
-llamadas a la API en `services`, sesión en `context` y rutas en `router`.
+Componentes en `Components`, pantallas en `Pages`, llamadas a la API en `services`, sesión en `context`
+y rutas en `router`.
 
 ```
 Proyecto-Investigacion_Frontend/
@@ -12,8 +12,12 @@ Proyecto-Investigacion_Frontend/
 ├── postcss.config.js           Necesario para que Vite procese Tailwind
 ├── eslint.config.js
 ├── .env.example                Dirección de la API (desarrollo y producción)
+├── Dockerfile                  Imagen de producción: compila con Node y sirve dist/ con Nginx
+├── .dockerignore
+├── nginx/
+│   └── portal.conf             Sitio de Nginx: rutas de React y proxy de /api hacia la API
 ├── public/
-│   ├── web.config              Configuración de IIS: documento por defecto y rutas de React
+│   ├── web.config              Configuración de IIS (alternativa a Nginx): documento por defecto y rutas de React
 │   └── images/                 Logos, banners oficiales y fotos (optimizadas desde el sitio original)
 │       ├── logo-itsl.png, logo-itsl-escudo.png, logo-conacyt.png
 │       ├── banner-institucional.png (encabezado), banner-sep.jpg (pie)

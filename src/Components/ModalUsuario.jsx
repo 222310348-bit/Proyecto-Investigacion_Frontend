@@ -147,7 +147,6 @@ const ModalUsuario = ({ usuario, onCerrar, onGuardado, onSesionExpirada }) => {
                         </div>
                     )}
 
-                    {/* Campo: contraseña */}
                     <div className="flex flex-col gap-1.5">
                         <label htmlFor="campo-password" className="font-label-md text-label-md text-on-surface font-semibold">
                             {cambiandoPassword ? 'Nueva contraseña *' : 'Contraseña *'}
@@ -191,7 +190,6 @@ const ModalUsuario = ({ usuario, onCerrar, onGuardado, onSesionExpirada }) => {
                         </ul>
                     </div>
 
-                    {/* Campo: confirmar contraseña */}
                     <div className="flex flex-col gap-1.5">
                         <label htmlFor="campo-confirmacion" className="font-label-md text-label-md text-on-surface font-semibold">
                             Confirmar contraseña *
